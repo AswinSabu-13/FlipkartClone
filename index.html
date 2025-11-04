@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FlipkartClone</title>
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="https://webautomation.io/static/images/domain_images/flipkart_icon.png">
+    <!-- fontawesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- googlefonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Acme&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: "Quicksand", sans-serif;
+        }
+
+        .category-icon img {
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .category-text {
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .product-card img {
+            height: 180px;
+            object-fit: contain;
+        }
+
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar bg-body-tertiary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://latestlogo.com/wp-content/uploads/2023/12/flipkart-explore-plus.png" alt="Logo"
+                    width="95px">
+            </a>
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                <button class="btn btn-outline-primary" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- Category Row -->
+    <div class="container-fluid py-3 bg-white shadow-sm">
+        <div class="row text-center">
+            <!-- Mobiles & Tablets -->
+            <div class="col category-icon">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/128/128/image/5f2ee7f883cdb774.png?q=100"
+                    alt="Mobiles">
+                <div class="category-text">Mobiles & Tablets</div>
+            </div>
+            <!-- Fashion -->
+            <div class="col category-icon">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/ff559cb9d803d424.png?q=100"
+                    alt="Fashion">
+                <div class="category-text">Fashion</div>
+            </div>
+            <!-- Electronics -->
+            <div class="col category-icon">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/69c6589653afdb9a.png?q=100"
+                    alt="Electronics">
+                <div class="category-text">Electronics</div>
+            </div>
+            <!-- Home & Furniture -->
+            <div class="col category-icon">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/ab7e2b022a4587dd.jpg?q=100" alt="Home">
+                <div class="category-text">Home & Furniture</div>
+            </div>
+            <!-- TV & Appliances -->
+            <div class="col category-icon">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/e90944802d996756.jpg?q=100"
+                    alt="Grocery">
+                <div class="category-text">TV & Appliances</div>
+            </div>
+            <!-- Flight Bookings -->
+            <div class="col category-icon">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/3c647c2e0d937dc5.png?q=100"
+                    alt="Grocery">
+                <div class="category-text">Flight Bookings</div>
+            </div>
+        </div>
+    </div>
+    <hr>
+
+    <!-- Carousel -->
+    <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/3240/540/image/6fb3e156951c0e9f.jpg?q=60"
+                    class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/3240/540/image/126e37c0cb7695a3.jpg?q=60"
+                    class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/3240/540/image/159e7fae1eb80a93.jpg?q=60"
+                    class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/3240/540/image/d17ed54caf580aef.jpg?q=60"
+                    class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/3240/540/image/99790fd363b617e3.jpg?q=60"
+                    class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/3240/540/image/e8dc1db0e6a40498.jpg?q=60"
+                    class="d-block w-100" alt="...">
+            </div>
+        </div>
+    </div>
+    <hr>
+
+    <!-- Product Section -->
+    <div class="container my-4">
+        <h5 class="mb-3">Best deals on smartphones</h5>
+        <div class="row row-cols-2 row-cols-md-5 g-3">
+            <!-- Product1 -->
+            <div class="col">
+                <a href="https://www.flipkart.com/apple-iphone-16-plus-ultramarine-128-gb/p/itm3a32a91957d41?pid=MOBH4DQFKZDYZNWX&param=0821&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJGcm9tIOKCuTYwLDQ5OSoiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJ0aXRsZSI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ0aXRsZSIsImluZmVyZW5jZVR5cGUiOiJUSVRMRSIsInZhbHVlcyI6WyJBcHBsZSBpUGhvbmUgMTYiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJoZXJvUGlkIjp7InNpbmdsZVZhbHVlQXR0cmlidXRlIjp7ImtleSI6Imhlcm9QaWQiLCJpbmZlcmVuY2VUeXBlIjoiUElEIiwidmFsdWUiOiJNT0JINERRRktaRFlaTldYIiwidmFsdWVUeXBlIjoiU0lOR0xFX1ZBTFVFRCJ9fX19fQ%3D%3D"
+                    target="_blank">
+                    <div class="card product-card p-3">
+                        <img src="https://rukminim2.flixcart.com/image/340/340/xif0q/mobile/o/d/1/-original-imahggetmzzanrty.jpeg?q=60"
+                            class="card-img-top" alt="iPhone">
+                        <div class="card-body text-center">
+                            <h6>Apple iPhone 16</h6>
+                            <p class="text-muted">From ₹60,409</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Product2 -->
+            <div class="col">
+                <a href="https://www.flipkart.com/tyy/4io/~cs-05gjrlx66o/pr?sid=tyy%2C4io&collection-tab-name=vivo+T4x+5G&pageCriteria=default&param=3838&hpid=gsfFbrMrB_wgJTHdsFgx36p7_Hsxr70nj65vMAAFKlc%3D&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJGcm9tIOKCuTEzLDk5OSoiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJoZXJvUGlkIjp7InNpbmdsZVZhbHVlQXR0cmlidXRlIjp7ImtleSI6Imhlcm9QaWQiLCJpbmZlcmVuY2VUeXBlIjoiUElEIiwidmFsdWUiOiJNT0JIOUpVU1pGQk5WRFhNIiwidmFsdWVUeXBlIjoiU0lOR0xFX1ZBTFVFRCJ9fSwidGl0bGUiOnsibXVsdGlWYWx1ZWRBdHRyaWJ1dGUiOnsia2V5IjoidGl0bGUiLCJpbmZlcmVuY2VUeXBlIjoiVElUTEUiLCJ2YWx1ZXMiOlsiVml2byBUNHggNUciXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19fX19"
+                    target="_blank">
+                    <div class="card product-card p-3">
+                        <img src="https://rukminim2.flixcart.com/image/340/340/xif0q/mobile/m/n/v/-original-imahavdveeghweea.jpeg?q=60"
+                            class="card-img-top" alt="Vivo T4x">
+                        <div class="card-body text-center">
+                            <h6>Vivo T4x 5G</h6>
+                            <p class="text-muted">From ₹13,999/-</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Product3 -->
+            <div class="col">
+                <a href="https://www.flipkart.com/tyy/4io/~cs-typsj8qvpd/pr?sid=tyy%2C4io&collection-tab-name=Motorola+G86+Power&pageCriteria=default&param=6549&hpid=Hh1ylmNIZezCydA6wuzpm6p7_Hsxr70nj65vMAAFKlc%3D&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJKdXN0IOKCuTE1LDk5OSoiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJoZXJvUGlkIjp7InNpbmdsZVZhbHVlQXR0cmlidXRlIjp7ImtleSI6Imhlcm9QaWQiLCJpbmZlcmVuY2VUeXBlIjoiUElEIiwidmFsdWUiOiJNT0JIQzdGSEM3WFdZTkE5IiwidmFsdWVUeXBlIjoiU0lOR0xFX1ZBTFVFRCJ9fSwidGl0bGUiOnsibXVsdGlWYWx1ZWRBdHRyaWJ1dGUiOnsia2V5IjoidGl0bGUiLCJpbmZlcmVuY2VUeXBlIjoiVElUTEUiLCJ2YWx1ZXMiOlsibW90byBnODYgUG93ZXIiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19fX19"
+                    target="_blank">
+                    <div class="card product-card p-3">
+                        <img src="https://rukminim2.flixcart.com/image/340/340/xif0q/mobile/0/6/i/-original-imahehhu6cpgvneu.jpeg?q=60"
+                            class="card-img-top" alt="Moto G86">
+                        <div class="card-body text-center">
+                            <h6>Moto G86</h6>
+                            <p class="text-muted">From ₹15,099/-</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Product4 -->
+            <div class="col">
+                <a href="https://www.flipkart.com/tyy/4io/~cs-5mtuzwnz7z/pr?sid=tyy%2C4io&collection-tab-name=vivo+T4+Lite+5G&pageCriteria=default&param=9876&hpid=7TCNiEpo3k_TQP15RonvL6p7_Hsxr70nj65vMAAFKlc%3D&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJKdXN0IOKCuTEwLDI0OSoiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJoZXJvUGlkIjp7InNpbmdsZVZhbHVlQXR0cmlidXRlIjp7ImtleSI6Imhlcm9QaWQiLCJpbmZlcmVuY2VUeXBlIjoiUElEIiwidmFsdWUiOiJNT0JIRFk5RldYVkpZQ0ZNIiwidmFsdWVUeXBlIjoiU0lOR0xFX1ZBTFVFRCJ9fSwidGl0bGUiOnsibXVsdGlWYWx1ZWRBdHRyaWJ1dGUiOnsia2V5IjoidGl0bGUiLCJpbmZlcmVuY2VUeXBlIjoiVElUTEUiLCJ2YWx1ZXMiOlsidml2byBUNCBMaXRlIDVHIl0sInZhbHVlVHlwZSI6Ik1VTFRJX1ZBTFVFRCJ9fX19fQ%3D%3D"
+                    target="_blank">
+                    <div class="card product-card p-3">
+                        <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/mobile/g/r/b/-original-imahd872ftjsb6xh.jpeg?q=60"
+                            class="card-img-top" alt="Vivo T4 Lite 5G">
+                        <div class="card-body text-center">
+                            <h6>Vivo T4 Lite 5G</h6>
+                            <p class="text-muted">From ₹10,499/-</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Product5 -->
+            <div class="col">
+                <a href="https://www.flipkart.com/tyy/4io/~cs-rf79p8r2qo/pr?sid=tyy%2C4io&collection-tab-name=vivo+T4+5G&pageCriteria=default&param=2345&hpid=21z_T0CID7wGunf8MoD9w6p7_Hsxr70nj65vMAAFKlc%3D&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJGcm9tIOKCuTE5LDk5OSoiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJoZXJvUGlkIjp7InNpbmdsZVZhbHVlQXR0cmlidXRlIjp7ImtleSI6Imhlcm9QaWQiLCJpbmZlcmVuY2VUeXBlIjoiUElEIiwidmFsdWUiOiJNT0JIQVRYWllTSFlINlpQIiwidmFsdWVUeXBlIjoiU0lOR0xFX1ZBTFVFRCJ9fSwidGl0bGUiOnsibXVsdGlWYWx1ZWRBdHRyaWJ1dGUiOnsia2V5IjoidGl0bGUiLCJpbmZlcmVuY2VUeXBlIjoiVElUTEUiLCJ2YWx1ZXMiOlsidml2byBUNCA1RyJdLCJ2YWx1ZVR5cGUiOiJNVUxUSV9WQUxVRUQifX19fX0%3D"
+                    target="_blank">
+                    <div class="card product-card p-3">
+                        <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/mobile/j/f/0/-original-imahbgqyz5sqhwq9.jpeg?q=60"
+                            class="card-img-top" alt="Vivo T4 5G">
+                        <div class="card-body text-center">
+                            <h6>Vivo T4 5G</h6>
+                            <p class="text-muted">From ₹19,999/-</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Product6 -->
+            <div class="col">
+                <a href="https://www.flipkart.com/cmf-nothing-phone-2-pro-orange-128-gb/p/itm46a119f176627?pid=MOBHAUHAHD3TRJ7X&lid=LSTMOBHAUHAHD3TRJ7XRKZ0X4&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJGcm9t4oK5MTcsOTk5Il0sInZhbHVlVHlwZSI6Ik1VTFRJX1ZBTFVFRCJ9fSwidGl0bGUiOnsibXVsdGlWYWx1ZWRBdHRyaWJ1dGUiOnsia2V5IjoidGl0bGUiLCJpbmZlcmVuY2VUeXBlIjoiVElUTEUiLCJ2YWx1ZXMiOlsiTm90aGluZyBDTUYgUGhvbmUgMiBQcm8iXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJoZXJvUGlkIjp7InNpbmdsZVZhbHVlQXR0cmlidXRlIjp7ImtleSI6Imhlcm9QaWQiLCJpbmZlcmVuY2VUeXBlIjoiUElEIiwidmFsdWUiOiJNT0JIQVVIQUhEM1RSSjdYIiwidmFsdWVUeXBlIjoiU0lOR0xFX1ZBTFVFRCJ9fX19fQ%3D%3D"
+                    target="_blank">
+                    <div class="card product-card p-3">
+                        <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/mobile/x/g/r/-original-imahc7ez8cq55mah.jpeg?q=60"
+                            class="card-img-top" alt="Nothing Phone 2 Pro">
+                        <div class="card-body text-center">
+                            <h6>Nothing Phone 2 Pro</h6>
+                            <p class="text-muted">From ₹17,999/-</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Product7 -->
+            <div class="col">
+                <a href="https://www.flipkart.com/tyy/4io/~cs-7udytyszj7/pr?sid=tyy%2C4io&collection-tab-name=realme+P4+5G&pageCriteria=default&param=8765&hpid=URax_5r1Q7zsXV8AZFejtap7_Hsxr70nj65vMAAFKlc%3D&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJGcm9tIOKCuTE2LDk5OSoiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJoZXJvUGlkIjp7InNpbmdsZVZhbHVlQXR0cmlidXRlIjp7ImtleSI6Imhlcm9QaWQiLCJpbmZlcmVuY2VUeXBlIjoiUElEIiwidmFsdWUiOiJNT0JIRVJYRjJSVUhRTVhFIiwidmFsdWVUeXBlIjoiU0lOR0xFX1ZBTFVFRCJ9fSwidGl0bGUiOnsibXVsdGlWYWx1ZWRBdHRyaWJ1dGUiOnsia2V5IjoidGl0bGUiLCJpbmZlcmVuY2VUeXBlIjoiVElUTEUiLCJ2YWx1ZXMiOlsicmVhbG1lIFA0IDVHIl0sInZhbHVlVHlwZSI6Ik1VTFRJX1ZBTFVFRCJ9fX19fQ%3D%3D"
+                    target="_blank">
+                    <div class="card product-card p-3">
+                        <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/mobile/r/4/p/-original-imahf47e6gzt3ggw.jpeg?q=60"
+                            class="card-img-top" alt="Realme P4 5G">
+                        <div class="card-body text-center">
+                            <h6>Realme P4 5G</h6>
+                            <p class="text-muted">From ₹16,999/-</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Product8 -->
+            <div class="col">
+                <a href="https://www.flipkart.com/poco-c75-5g-aqua-bliss-64-gb/p/itm10b3f6f1bc616?pid=MOBH7443MMBCWPPG&param=9964&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJKdXN0IOKCuTcsOTk5Il0sInZhbHVlVHlwZSI6Ik1VTFRJX1ZBTFVFRCJ9fSwidGl0bGUiOnsibXVsdGlWYWx1ZWRBdHRyaWJ1dGUiOnsia2V5IjoidGl0bGUiLCJpbmZlcmVuY2VUeXBlIjoiVElUTEUiLCJ2YWx1ZXMiOlsiUG9jby1DNzUgNUciXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJoZXJvUGlkIjp7InNpbmdsZVZhbHVlQXR0cmlidXRlIjp7ImtleSI6Imhlcm9QaWQiLCJpbmZlcmVuY2VUeXBlIjoiUElEIiwidmFsdWUiOiJNT0JINzQ0M01NQkNXUFBHIiwidmFsdWVUeXBlIjoiU0lOR0xFX1ZBTFVFRCJ9fX19fQ%3D%3D"
+                    target="_blank">
+                    <div class="card product-card p-3">
+                        <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/mobile/o/2/g/-original-imahbr2cz5apcwze.jpeg?q=60"
+                            class="card-img-top" alt="Poco C75 5G">
+                        <div class="card-body text-center">
+                            <h6>Poco C75 5G</h6>
+                            <p class="text-muted">From ₹7,999/-</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Product9 -->
+            <div class="col">
+                <a href="https://www.flipkart.com/tyy/4io/~cs-nsvsjs3cuw/pr?sid=tyy,4io&collection-tab-name=OPPO+K13+5G+&pageCriteria=default&otracker=clp_banner_1_13.bannerX3.BANNER_mobile-phones-store_75P3R2AUWNO4&fm=neo%2Fmerchandising&iid=M_3caa95d4-5978-4331-96bc-3812e3f54117_13.75P3R2AUWNO4&ppt=browse&ppn=browse&ssid=h3im3zodjk0000001762205940971"
+                    target="_blank">
+                    <div class="card product-card p-3">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/y/l/1/-original-imahbfd4cgh53kmh.jpeg?q=70"
+                            class="card-img-top" alt="Oppo K13 5G">
+                        <div class="card-body text-center">
+                            <h6>Oppo K13 5G</h6>
+                            <p class="text-muted">From ₹17,249/-</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Product10 -->
+            <div class="col">
+                <a href="https://www.flipkart.com/search?q=nothing+mobile&sid=tyy%2C4io&as=on&as-show=on&otracker=AS_QueryStore_OrganicAutoSuggest_1_5_na_na_na&otracker1=AS_QueryStore_OrganicAutoSuggest_1_5_na_na_na&as-pos=1&as-type=HISTORY&suggestionId=nothing+mobile%7CMobiles&requestId=492533d1-7f2e-461b-a19b-e6120f0b31e2"
+                    target="_blank">
+                    <div class="card product-card p-3">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/1/o/x/-original-imahcfcf2hdeqea5.jpeg?q=70"
+                            class="card-img-top" alt="Nothing Phone (3a)">
+                        <div class="card-body text-center">
+                            <h6>Nothing Phone (3a)</h6>
+                            <p class="text-muted">From ₹24,999/-</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div><br><br>
+    <hr>
+    <!-- Footer -->
+    <footer class="bg-body-tertiary text-center">
+        <!-- Grid container -->
+        <div class="container p-4 pb-0">
+            <!-- Section: Social media -->
+            <section class="mb-4">
+                <!-- Facebook -->
+                <a data-mdb-ripple-init class="btn text-white btn-floating m-1" style="background-color: #3b5998;"
+                    href="#!" role="button"><i class="fab fa-facebook-f"></i></a>
+
+                <!-- Twitter -->
+                <a data-mdb-ripple-init class="btn text-white btn-floating m-1" style="background-color: #55acee;"
+                    href="#!" role="button"><i class="fab fa-twitter"></i></a>
+
+                <!-- Google -->
+                <a data-mdb-ripple-init class="btn text-white btn-floating m-1" style="background-color: #dd4b39;"
+                    href="#!" role="button"><i class="fab fa-google"></i></a>
+
+                <!-- Instagram -->
+                <a data-mdb-ripple-init class="btn text-white btn-floating m-1" style="background-color: #ac2bac;"
+                    href="#!" role="button"><i class="fab fa-instagram"></i></a>
+            </section>
+            <!-- Section: Social media -->
+        </div>
+        <!-- Grid container -->
+
+        <!-- Copyright -->
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+            © 2025 Copyright:
+            <a class="text-body" href="#">flipkartclone.com</a>
+        </div>
+        <!-- Copyright -->
+    </footer>
+    <hr>
+</body>
+
+</html>
